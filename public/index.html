@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VN English Trainer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- SCREEN 1: HOME -->
+  <section id="screen-home" class="screen active">
+    <h1>🇻🇳 → 🇬🇧 English Trainer</h1>
+    <p class="subtitle">Learn vocabulary and practice pronunciation with instant feedback.</p>
+    <div class="card-box">
+      <p><strong id="deck-count">20</strong> words in this deck</p>
+      <p class="hint">Uses your microphone. Chrome or Edge recommended.</p>
+      <button id="btn-start" class="btn primary">Start Practice</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: PRACTICE -->
+  <section id="screen-practice" class="screen">
+    <div class="top-bar">
+      <span id="progress-label">1 / 20</span>
+      <span id="score-label">Score: 0</span>
+    </div>
+
+    <div class="flashcard" id="flashcard">
+      <div class="flashcard-inner" id="flashcard-inner">
+        <div class="flashcard-face front">
+          <span class="label">Vietnamese</span>
+          <span id="word-vi" class="word-main"></span>
+          <span class="tap-hint">Tap card to reveal English</span>
+        </div>
+        <div class="flashcard-face back">
+          <span class="label">English</span>
+          <span id="word-en" class="word-main"></span>
+          <span id="word-ipa" class="word-ipa"></span>
+          <span id="word-example" class="word-example"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="btn-listen" class="btn secondary">🔊 Listen</button>
+      <button id="btn-record" class="btn record">🎤 Practice</button>
+    </div>
+
+    <div id="feedback" class="feedback"></div>
+
+    <div class="bottom-bar">
+      <button id="btn-skip" class="btn ghost">Skip →</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screen-results" class="screen">
+    <h1>Session Complete 🎉</h1>
+    <div class="results-summary">
+      <div class="stat">
+        <span class="stat-value" id="final-score">0</span>
+        <span class="stat-label">Correct</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="final-accuracy">0%</span>
+        <span class="stat-label">Accuracy</span>
+      </div>
+    </div>
+    <div id="mistakes-box">
+      <h2>Words to review</h2>
+      <ul id="mistakes-list"></ul>
+    </div>
+    <button id="btn-restart" class="btn primary">Practice Again</button>
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
